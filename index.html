@@ -6,7 +6,7 @@
 <title>EcoWatch Community</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css'">
 <style>
 :root{
   --bg:#F3F6EF; --card:#FFFFFF; --ink:#16211B; --muted:#5B6B61; --line:#D5DDD0;
@@ -103,6 +103,7 @@ th{font-size:.82rem;color:var(--muted);font-weight:600}
 #spot{min-height:3.2em}
 .loading{opacity:.55;transition:opacity .2s}
 #frameNote{display:none;background:#FFF3CD;color:#5c4400;padding:10px 20px;font-size:.95rem;border-bottom:1px solid #e0c36a}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -122,6 +123,8 @@ th{font-size:.82rem;color:var(--muted);font-weight:600}
   </div>
 </header>
 
+<div id="bootMsg" style="background:#fff3cd;color:#5c4400;padding:10px 20px;font-size:.95rem">Loading EcoWatch... If this message stays on the screen, the page script could not run. Reload the page, or open diag.html to check your phone.</div>
+<div id="errNote" style="display:none;background:#f8d7da;color:#58151c;padding:8px 20px;font-size:.9rem"></div>
 <div id="frameNote" data-i18n="frameNote"></div>
 <main class="wrap">
   <div class="grid">
@@ -251,9 +254,10 @@ th{font-size:.82rem;color:var(--muted);font-weight:600}
 
 <footer data-i18n="footer"></footer>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<div style="text-align:center;font-size:.75rem;color:#888;padding:0 0 14px">Build 2026-12-17-b</div>
 <script>
+document.getElementById("bootMsg").style.display="none";
+window.addEventListener("error", function(e){ var n=document.getElementById("errNote"); if(n){ n.style.display="block"; n.textContent="Page error: "+(e.message||"unknown")+" (line "+(e.lineno||"?")+")"; } });
 const I18N = {
 en:{
  tagline:"Air, weather and resident reports for your area in one place", area:"Area", locate:"Use my location", langLbl:"Language",
@@ -286,10 +290,4 @@ en:{
  setupHint:"Needed only for the Send automatically button. EmailJS sends the email from your own email account. ImgBB hosts the photos so the email can contain their links. Both have free plans.",
  footer:"Data: Open-Meteo (air quality and weather), OpenStreetMap. Reports are saved only in this browser. Sample reports are demo data. Project: IDEA Lab-1, Shree L. R. Tiwari College of Engineering.",
  b0:"Good", b1:"Moderate", b2:"Unhealthy for sensitive groups", b3:"Unhealthy", b4:"Very unhealthy", b5:"Hazardous",
- tip0:"Air is clean. Outdoor activity is fine for everyone.", tip1:"Acceptable. Unusually sensitive people should limit long outdoor effort.", tip2:"Children, older adults and people with asthma should reduce long outdoor activity.", tip3:"Everyone should reduce heavy outdoor activity. A mask helps near traffic.", tip4:"Avoid outdoor exercise. Keep windows closed and use a mask outside.", tip5:"Stay indoors. Seek medical help if you have breathing trouble."
-},
-hi:{
- tagline:"आपके क्षेत्र की हवा, मौसम और निवासियों की शिकायतें एक जगह", area:"क्षेत्र", locate:"मेरी लोकेशन उपयोग करें", langLbl:"भाषा",
- loading:"लाइव डेटा लोड हो रहा है:", liveFor:"लाइव डेटा:", updated:"अपडेट",
- loadFail:"लाइव डेटा लोड नहीं हो सका। इंटरनेट जाँचें। रिपोर्ट फिर भी काम करती हैं।",
- aqiNote:"US AQI (0 से 500), Open-Meteo म
+ tip0:"Air is clean. Outdoor activity is fine for everyone.", tip1:"Acceptable. Unusually sensitive people should limit long outdoor effor
