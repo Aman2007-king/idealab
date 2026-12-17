@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EcoWatch check</title>
+<style>body{font-family:system-ui,sans-serif;padding:16px;line-height:1.5;background:#fff;color:#111}h1{font-size:1.3rem}
+.r{padding:8px 10px;border-radius:8px;margin:6px 0;border:1px solid #ccc}.ok{background:#e3f6e8;border-color:#7cc58f}.bad{background:#fde7e7;border-color:#e08a8a}.wait{background:#f3f3f3}</style></head>
+<body>
+<h1>EcoWatch phone check</h1>
+<p>Take a screenshot of this page and send it. Each line should turn green.</p>
+<div id="out"></div>
+<script>
+var out=document.getElementById("out");
+function row(id,text,cls){var d=document.getElementById(id);if(!d){d=document.createElement("div");d.id=id;out.appendChild(d);}d.className="r "+(cls||"wait");d.textContent=text;}
+row("js","1. JavaScript is running: YES","ok");
+row("addr","2. Address: "+location.href+" | Secure page: "+(window.isSecureContext?"YES":"NO"),window.isSecureContext?"ok":"bad");
+row("ua","3. Browser: "+navigator.userAgent.slice(0,90),"ok");
+try{localStorage.setItem("t","1");localStorage.removeItem("t");row("ls","4. Browser storage works: YES","ok");}catch(e){row("ls","4. Browser storage works: NO ("+e.message+")","bad");}
+row("api","5. Open-Meteo air data: checking...");
+fetch("https://air-quality-api.open-meteo.com/v1/air-quality?latitude=19.3&longitude=72.85&current=us_aqi").then(function(r){return r.json()}).then(function(j){row("api","5. Open-Meteo air data: OK (AQI "+j.current.us_aqi+")","ok");}).catch(function(e){row("api","5. Open-Meteo air data: FAILED ("+e.message+")","bad");});
+function test(id,label,url){row(id,label+": checking...");var s=document.createElement("script");s.src=url;s.onload=function(){row(id,label+": OK","ok");};s.onerror=function(){row(id,label+": FAILED (blocked or offline)","bad");};document.head.appendChild(s);}
+test("c1","6. Map library (cdnjs)","https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js");
+test("c2","7. Map library (jsdelivr backup)","https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js");
+test("c3","8. Chart library (cdnjs)","https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js");
+row("tile","9. Map picture (CARTO): checking...");
+var im=new Image();im.onload=function(){row("tile","9. Map picture (CARTO): OK","ok");};im.onerror=function(){row("tile","9. Map picture (CARTO): FAILED","bad");};im.src="https://a.basemaps.cartocdn.com/light_all/5/22/14.png";
+row("geo","10. Location feature present: "+(navigator.geolocation?"YES":"NO"),navigator.geolocation?"ok":"bad");
+row("mic","11. Microphone feature present: "+((navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)?"YES":"NO"),(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)?"ok":"bad");
+</script></body></html>
