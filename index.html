@@ -124,6 +124,25 @@ th{font-size:.82rem;color:var(--muted);font-weight:600}
 </header>
 
 <div id="bootMsg" style="background:#fff3cd;color:#5c4400;padding:10px 20px;font-size:.95rem">Loading EcoWatch... If this message stays on the screen, the page script could not run. Reload the page, or open diag.html to check your phone.</div>
+<script>
+(function(){
+  function show(t){ var b=document.getElementById("bootMsg"); if(b){ b.style.display="block"; b.style.background="#f8d7da"; b.style.color="#58151c"; b.textContent=t; } }
+  window.addEventListener("error",function(e){ show("Script error: "+(e.message||"unknown")+" (line "+(e.lineno||"?")+", col "+(e.colno||"?")+")"); });
+  setTimeout(function(){
+    var b=document.getElementById("bootMsg");
+    if(!b || b.style.display==="none") return;
+    b.textContent="The main script did not start. Checking the file...";
+    fetch(location.href.split("#")[0]).then(function(r){return r.text();}).then(function(t){
+      var m=t.match(/<script>[\s\S]*?<\/script>/g)||[], out=[];
+      for(var i=0;i<m.length;i++){
+        var code=m[i].replace(/^<script>/,"").replace(/<\/script>$/,"");
+        try{ new Function(code); out.push("script "+(i+1)+" OK"); }catch(e){ out.push("script "+(i+1)+" ERROR: "+e.message); }
+      }
+      show("Script check: "+out.join("; ")+" | file size "+t.length+" | "+navigator.userAgent.slice(0,60));
+    }).catch(function(e){ show("Could not check the file: "+e.message); });
+  },3000);
+})();
+</script>
 <div id="errNote" style="display:none;background:#f8d7da;color:#58151c;padding:8px 20px;font-size:.9rem"></div>
 <div id="frameNote" data-i18n="frameNote"></div>
 <main class="wrap">
@@ -254,7 +273,7 @@ th{font-size:.82rem;color:var(--muted);font-weight:600}
 
 <footer data-i18n="footer"></footer>
 
-<div style="text-align:center;font-size:.75rem;color:#888;padding:0 0 14px">Build 2026-12-17-b</div>
+<div style="text-align:center;font-size:.75rem;color:#888;padding:0 0 14px">Build 2026-12-17-c</div>
 <script>
 document.getElementById("bootMsg").style.display="none";
 window.addEventListener("error", function(e){ var n=document.getElementById("errNote"); if(n){ n.style.display="block"; n.textContent="Page error: "+(e.message||"unknown")+" (line "+(e.lineno||"?")+")"; } });
@@ -283,11 +302,4 @@ en:{
  recent:"Recent reports", emptyReports:"No reports match. Click the map and submit the first one.", sample:"(sample)", altPhoto:"Photo of the reported problem",
  ty_Waste:"Waste", ty_Water:"Water", ty_Noise:"Noise", "ty_Smoke or dust":"Smoke or dust", ty_Other:"Other",
  locDenied:"Location permission was denied. Pick an area from the list.", locNA:"Location is not available in this browser.", frameNote:"You are viewing this page inside a preview window, where location, microphone and map tiles can be blocked. Open the file directly in Chrome or Edge (or from an https link) for all features.", nzInsecure:"The microphone is blocked because the page was opened as a file. Open it from an https link (for example GitHub Pages) and allow the microphone.", secureNote:"This page was opened as a downloaded file, so your phone blocks location and the microphone. Upload it to GitHub Pages (free) and open the https link. Live data still works.", locLocal:"Location is blocked because the page was opened as a file. Open it from an https link (for example GitHub Pages) or pick an area from the list.", nzNoMic:"No microphone was found on this device.", nzError:"The microphone could not be started. Close other apps that use it and try again.", locFinding:"Finding your exact location...", locAcc:"Location accuracy about {m} m.", locWeak:"Accuracy is low (about {m} m). Use your phone GPS or click the exact spot on the map.",
- escTitle:"Send to the right officer", escHint:"When one type of problem reaches the limit in an area, a letter is written for the department that handles it, with the photos. Letters are written in English for officials.", thr:"Complaints of one type needed",
- escNone:"No resident complaints near this area yet. Sample reports are not counted.", goes:"Goes to:", limit:"Limit reached. The letter is ready.",
- officerEmail:"Officer email (take it from the official website)", bSend:"Send automatically", bShare:"Share letter and photos", bMail:"Open email", bPkg:"Download complaint package", preview:"Preview the letter",
- grpHead:"{type}: {n} of {thr} complaints", setupTitle:"Automatic sending setup (free services)",
- setupHint:"Needed only for the Send automatically button. EmailJS sends the email from your own email account. ImgBB hosts the photos so the email can contain their links. Both have free plans.",
- footer:"Data: Open-Meteo (air quality and weather), OpenStreetMap. Reports are saved only in this browser. Sample reports are demo data. Project: IDEA Lab-1, Shree L. R. Tiwari College of Engineering.",
- b0:"Good", b1:"Moderate", b2:"Unhealthy for sensitive groups", b3:"Unhealthy", b4:"Very unhealthy", b5:"Hazardous",
- tip0:"Air is clean. Outdoor activity is fine for everyone.", tip1:"Acceptable. Unusually sensitive people should limit long outdoor effor
+ escTitle:"Send to the right officer", escHint:"When one type of problem reaches the limit in an area, a letter is written for the department that handles it, with the photos. Letters are written in English for officials.", thr:"Com
