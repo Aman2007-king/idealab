@@ -7,104 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css'">
-<style>
-:root{
-  --bg:#F3F6EF; --card:#FFFFFF; --ink:#16211B; --muted:#5B6B61; --line:#D5DDD0;
-  --green:#12372A; --lichen:#A8C686; --river:#2F6F8F; --amber:#C98A12;
-  --good:#3E9B5A; --mod:#D9B22B; --usg:#E08A2B; --bad:#D14B3F; --vbad:#8E3B8F; --haz:#7A1F2B;
-}
-@media (prefers-color-scheme:dark){
-  :root{ --bg:#0F1713; --card:#17231D; --ink:#E9F0E6; --muted:#9BAEA2; --line:#2A3A31; --green:#A8C686; --river:#6FB0CF; --amber:#E3AE45; }
-}
-*{box-sizing:border-box}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:"Source Sans 3",system-ui,sans-serif;font-size:16px;line-height:1.5}
-h1,h2,h3{font-family:"Bricolage Grotesque",system-ui,sans-serif;margin:0;line-height:1.15}
-header{background:#12372A;color:#F3F6EF;padding:18px 20px}
-.wrap{max-width:1180px;margin:0 auto}
-.top{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
-header h1{font-size:1.6rem;font-weight:800}
-header p{margin:2px 0 0;color:#C6D6C0;font-size:.95rem}
-select,input,textarea,button{font:inherit;color:var(--ink)}
-.picker{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.picker select{padding:8px 10px;border-radius:8px;border:1px solid #3d5c4d;background:#F3F6EF;color:#16211B}
-button{cursor:pointer}
-.btn{padding:9px 14px;border-radius:8px;border:0;background:var(--lichen);color:#12372A;font-weight:600}
-.btn.alt{background:transparent;border:1px solid var(--line);color:var(--ink)}
-.btn:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--river);outline-offset:2px}
-main{padding:20px}
-.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:18px}
-@media(max-width:860px){.grid{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
-.card+.card{margin-top:18px}
-.status{font-size:.9rem;color:var(--muted);margin:0 0 10px}
-.reading{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}
-.aqi{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:4.6rem;line-height:1}
-.cat{font-size:1.3rem;font-weight:600}
-.strip{position:relative;height:12px;border-radius:6px;margin:16px 0 6px;background:linear-gradient(90deg,var(--good) 0 17%,var(--mod) 17% 33%,var(--usg) 33% 50%,var(--bad) 50% 67%,var(--vbad) 67% 83%,var(--haz) 83% 100%)}
-.pin{position:absolute;top:-6px;width:4px;height:24px;background:var(--ink);border-radius:2px;transition:left .5s}
-.scale{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted)}
-.advice{margin:14px 0 0;padding:12px 14px;border-left:4px solid var(--amber);background:color-mix(in srgb,var(--amber) 12%,transparent);border-radius:0 8px 8px 0}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:16px}
-.stat{border:1px solid var(--line);border-radius:8px;padding:8px 10px}
-.stat b{display:block;font-size:1.25rem;font-family:"Bricolage Grotesque",sans-serif}
-.stat span{font-size:.82rem;color:var(--muted)}
-h2{font-size:1.2rem;margin-bottom:10px}
-.chartbox{position:relative;height:230px}
-#map{height:340px;border-radius:8px;border:1px solid var(--line)}
-form{display:grid;gap:10px;margin-top:14px}
-label{font-weight:600;font-size:.92rem;display:grid;gap:4px}
-input,select.f,textarea{padding:9px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg)}
-textarea{min-height:70px;resize:vertical}
-.hint{font-size:.85rem;color:var(--muted);margin:0}
-.score{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.score .n{font-family:"Bricolage Grotesque",sans-serif;font-size:2.6rem;font-weight:800}
-.bars{display:grid;gap:8px;margin-top:12px}
-.bar{display:grid;grid-template-columns:90px 1fr 28px;gap:8px;align-items:center;font-size:.92rem}
-.bar i{display:block;height:10px;border-radius:5px;background:var(--river)}
-.list{display:grid;gap:10px;margin-top:10px;max-height:340px;overflow:auto}
-.rep{border:1px solid var(--line);border-radius:8px;padding:10px 12px}
-.rep small{color:var(--muted)}
-.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:.8rem;font-weight:600;color:#fff;margin-right:6px}
-.empty{color:var(--muted);padding:10px 0}
-footer{padding:20px;text-align:center;color:var(--muted);font-size:.88rem}
-.esc .meter{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin:8px 0}
-.esc .meter i{display:block;height:100%;background:var(--river);width:0;transition:width .4s}
-.esc.ready .meter i{background:var(--bad)}
-.esc .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.esc input{width:100%}
-.ok{color:var(--good);font-weight:600}
-pre.letter{white-space:pre-wrap;font:inherit;font-size:.88rem;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;max-height:220px;overflow:auto;margin:10px 0 0}
-.grp{border:1px solid var(--line);border-radius:8px;padding:12px;margin-top:12px}
-.grp.ready{border-color:var(--bad)}
-.grp h3{font-size:1rem}
-.grp.ready .meter i{background:var(--bad)}
-.thumb{display:block;max-width:130px;border-radius:6px;margin-top:6px}
-details{margin-top:14px}
-summary{cursor:pointer;font-weight:600}
-details label{margin-top:8px}
-
-.picker label{font-size:.9rem}
-.picker select#lang{padding:8px 10px}
-.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-bottom:10px}
-.toolbar label{font-size:.85rem}
-.toolbar select{padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg)}
-.chk{display:flex!important;grid-template-columns:none;align-items:center;gap:6px;font-weight:400}
-.tbl{overflow-x:auto;margin-top:10px}
-table{width:100%;border-collapse:collapse;font-size:.95rem}
-th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
-th{font-size:.82rem;color:var(--muted);font-weight:600}
-.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
-.nzgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
-.gauge{height:12px;border-radius:6px;background:var(--line);overflow:hidden}
-.gauge i{display:block;height:100%;width:0;background:var(--river);transition:width .2s,background .2s}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-.status{min-height:2.7em}
-#spot{min-height:3.2em}
-.loading{opacity:.55;transition:opacity .2s}
-#frameNote{display:none;background:#FFF3CD;color:#5c4400;padding:10px 20px;font-size:.95rem;border-bottom:1px solid #e0c36a}
-[hidden]{display:none!important}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
@@ -126,21 +29,16 @@ th{font-size:.82rem;color:var(--muted);font-weight:600}
 <div id="bootMsg" style="background:#fff3cd;color:#5c4400;padding:10px 20px;font-size:.95rem">Loading EcoWatch... If this message stays on the screen, the page script could not run. Reload the page, or open diag.html to check your phone.</div>
 <script>
 (function(){
-  function show(t){ var b=document.getElementById("bootMsg"); if(b){ b.style.display="block"; b.style.background="#f8d7da"; b.style.color="#58151c"; b.textContent=t; } }
-  window.addEventListener("error",function(e){ show("Script error: "+(e.message||"unknown")+" (line "+(e.lineno||"?")+", col "+(e.colno||"?")+")"); });
+  var expected=["i18n_en", "i18n_hi", "i18n_mr", "app1", "app2", "app3"];
+  function show(t,bad){ var b=document.getElementById("bootMsg"); if(b){ b.style.display="block"; b.style.background=bad?"#f8d7da":"#fff3cd"; b.style.color=bad?"#58151c":"#5c4400"; b.textContent=t; } }
+  window.addEventListener("error",function(e){ show("Script error: "+(e.message||"unknown")+" (line "+(e.lineno||"?")+")",true); });
   setTimeout(function(){
     var b=document.getElementById("bootMsg");
     if(!b || b.style.display==="none") return;
-    b.textContent="The main script did not start. Checking the file...";
-    fetch(location.href.split("#")[0]).then(function(r){return r.text();}).then(function(t){
-      var m=t.match(/<script>[\s\S]*?<\/script>/g)||[], out=[];
-      for(var i=0;i<m.length;i++){
-        var code=m[i].replace(/^<script>/,"").replace(/<\/script>$/,"");
-        try{ new Function(code); out.push("script "+(i+1)+" OK"); }catch(e){ out.push("script "+(i+1)+" ERROR: "+e.message); }
-      }
-      show("Script check: "+out.join("; ")+" | file size "+t.length+" | "+navigator.userAgent.slice(0,60));
-    }).catch(function(e){ show("Could not check the file: "+e.message); });
-  },3000);
+    var got=window.__parts||[], miss=expected.filter(function(x){return got.indexOf(x)<0;});
+    if(miss.length) show("These files did not load: "+miss.map(function(x){return x+".js";}).join(", ")+". Upload ALL files (index.html, style.css and every .js file) to the same folder and reload.",true);
+    else show("The files loaded but the app did not finish starting. Please send a screenshot of this message.",true);
+  },3500);
 })();
 </script>
 <div id="errNote" style="display:none;background:#f8d7da;color:#58151c;padding:8px 20px;font-size:.9rem"></div>
@@ -273,33 +171,12 @@ th{font-size:.82rem;color:var(--muted);font-weight:600}
 
 <footer data-i18n="footer"></footer>
 
-<div style="text-align:center;font-size:.75rem;color:#888;padding:0 0 14px">Build 2026-12-17-c</div>
-<script>
-document.getElementById("bootMsg").style.display="none";
-window.addEventListener("error", function(e){ var n=document.getElementById("errNote"); if(n){ n.style.display="block"; n.textContent="Page error: "+(e.message||"unknown")+" (line "+(e.lineno||"?")+")"; } });
-const I18N = {
-en:{
- tagline:"Air, weather and resident reports for your area in one place", area:"Area", locate:"Use my location", langLbl:"Language",
- loading:"Loading live data for", liveFor:"Live data for", updated:"updated",
- loadFail:"Could not load live data. Check your internet connection. Reports still work.",
- aqiNote:"US AQI (0 to 500) from the Open-Meteo model", noData:"No data", noAir:"Live air data is unavailable right now.", pickArea:"Waiting for live air data...",
- s_pm25:"PM2.5 (ug/m3)", s_pm10:"PM10 (ug/m3)", s_no2:"NO2 (ug/m3)", s_temp:"Temperature (C)", s_hum:"Humidity (%)", s_wind:"Wind (km/h)",
- chartTitle:"Air quality over the last 2 days", concernTitle:"Area concern score", concernHint:"Half from today's AQI, half from resident complaints near this area.",
- c_low:"Low concern", c_mod:"Moderate concern", c_high:"High concern",
- nzTitle:"Noise meter", nzHint:"Uses your phone or laptop microphone. The reading is approximate, not a calibrated instrument. India's Noise Rules (2000) set 55 dB by day and 45 dB by night for residential areas.",
- nzStart:"Start measuring", nzStop:"Stop", nzSave:"Save as noise report", nzNow:"Now (dB)", nzAvg:"Average (dB)", nzMax:"Highest (dB)",
- nz_quiet:"Quiet", nz_normal:"Normal", nz_loud:"Loud", nz_vloud:"Very loud",
- nzDenied:"Microphone permission is blocked. Click the lock icon next to the address bar, allow the microphone and try again.", nzUnsupported:"This browser cannot use the microphone here.",
- nzAbove:"Above the 55 dB residential daytime limit.", nzOk:"Within the 55 dB residential daytime limit.", nzSaved:"Noise report saved.", nzListening:"Listening... keep the phone still for 10 seconds.",
- cmpTitle:"Compare areas", cmpHint:"Areas ranked by concern score. Complaints counted within 8 km.", cmpRefresh:"Refresh", cmpArea:"Area", cmpAqi:"AQI", cmpComp:"Complaints", cmpScore:"Score", cmpLoading:"Loading...", cmpFail:"Could not load AQI for all areas.",
- mapTitle:"Map and resident reports", mapHint:"Click the map to set the spot for a new report.",
- fType:"Show type", fTime:"Time", fAll:"All", fAllTime:"All time", f7:"Last 7 days", f24:"Last 24 hours", heat:"Show hotspot layer",
- fProblem:"What is the problem?", fDesc:"Describe it", fDescPh:"Example: garbage not collected for 4 days near the market",
- fPhoto:"Photo of the problem (optional)", fPhotoHint:"Do not photograph people's faces or private homes. Photos are shrunk and saved in this browser.",
- spotDefault:"Spot: area centre. Click the map to choose another.", spotWord:"Spot:", gps:"Use my current location as the spot",
- submit:"Submit report", csv:"Download reports (CSV)", clear:"Remove my reports", confirmClear:"Remove all reports saved in this browser, including samples?",
- saved:"Report saved. Thank you.", storageFull:"Browser storage is full, so the report was saved without its photo. Remove old reports and try again.",
- recent:"Recent reports", emptyReports:"No reports match. Click the map and submit the first one.", sample:"(sample)", altPhoto:"Photo of the reported problem",
- ty_Waste:"Waste", ty_Water:"Water", ty_Noise:"Noise", "ty_Smoke or dust":"Smoke or dust", ty_Other:"Other",
- locDenied:"Location permission was denied. Pick an area from the list.", locNA:"Location is not available in this browser.", frameNote:"You are viewing this page inside a preview window, where location, microphone and map tiles can be blocked. Open the file directly in Chrome or Edge (or from an https link) for all features.", nzInsecure:"The microphone is blocked because the page was opened as a file. Open it from an https link (for example GitHub Pages) and allow the microphone.", secureNote:"This page was opened as a downloaded file, so your phone blocks location and the microphone. Upload it to GitHub Pages (free) and open the https link. Live data still works.", locLocal:"Location is blocked because the page was opened as a file. Open it from an https link (for example GitHub Pages) or pick an area from the list.", nzNoMic:"No microphone was found on this device.", nzError:"The microphone could not be started. Close other apps that use it and try again.", locFinding:"Finding your exact location...", locAcc:"Location accuracy about {m} m.", locWeak:"Accuracy is low (about {m} m). Use your phone GPS or click the exact spot on the map.",
- escTitle:"Send to the right officer", escHint:"When one type of problem reaches the limit in an area, a letter is written for the department that handles it, with the photos. Letters are written in English for officials.", thr:"Com
+<div style="text-align:center;font-size:.75rem;color:#888;padding:0 0 14px">Build 2026-12-17-d (split files)</div>
+<script src="i18n_en.js"></script>
+<script src="i18n_hi.js"></script>
+<script src="i18n_mr.js"></script>
+<script src="app1.js"></script>
+<script src="app2.js"></script>
+<script src="app3.js"></script>
+</body>
+</html>
