@@ -1,182 +1,81 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EcoWatch Community</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" onerror="this.onerror=null;this.href='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css'">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<header>
-  <div class="wrap top">
-    <div>
-      <h1>EcoWatch Community</h1>
-      <p data-i18n="tagline"></p>
-    </div>
-    <div class="picker">
-      <label for="area" style="color:#C6D6C0" data-i18n="area"></label>
-      <select id="area"></select>
-      <button class="btn" id="locate" type="button" data-i18n="locate"></button>
-      <label for="lang" style="color:#C6D6C0" data-i18n="langLbl"></label>
-      <select id="lang"><option value="en">English</option><option value="hi">हिन्दी</option><option value="mr">मराठी</option></select>
-    </div>
-  </div>
-</header>
-
-<div id="bootMsg" style="background:#fff3cd;color:#5c4400;padding:10px 20px;font-size:.95rem">Loading EcoWatch... If this message stays on the screen, the page script could not run. Reload the page, or open diag.html to check your phone.</div>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EcoWatch Community</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>:root{--bg:#F3F6EF;--cd:#fff;--ink:#16211B;--mu:#5B6B61;--ln:#D5DDD0;--gr:#12372A;--li:#A8C686;--rv:#2F6F8F}*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}header{background:var(--gr);color:#F3F6EF;padding:14px 16px}h1{margin:0;font-size:1.5rem}header p{margin:2px 0 8px;color:#C6D6C0;font-size:.9rem}.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}select,input,textarea,button{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--ln);background:var(--bg);color:var(--ink)}button{cursor:pointer;background:var(--li);color:#12372A;border:0;font-weight:600}button.o{background:none;border:1px solid var(--ln);color:var(--ink)}button:disabled{opacity:.5}main{max-width:1100px;margin:auto;padding:14px;display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:800px){main{grid-template-columns:1fr}}main>div{min-width:0}.c{background:var(--cd);border:1px solid var(--ln);border-radius:12px;padding:14px;margin-bottom:14px}h2{font-size:1.1rem;margin:0 0 8px}.m{color:var(--mu);font-size:.85rem;margin:4px 0}#aqi{font-size:4rem;font-weight:800;line-height:1}.g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;font-size:.8rem;color:var(--mu)}.g div{border:1px solid var(--ln);border-radius:8px;padding:6px 8px}.g b{display:block;font-size:1.1rem;color:var(--ink)}.st{height:10px;border-radius:5px;background:linear-gradient(90deg,#3E9B5A 0 17%,#D9B22B 17% 33%,#E08A2B 33% 50%,#D14B3F 50% 67%,#8E3B8F 67% 83%,#7A1F2B 83%);position:relative;margin:10px 0}#pin{position:absolute;top:-5px;width:4px;height:20px;background:var(--ink);border-radius:2px}#map{height:300px;border-radius:8px;border:1px solid var(--ln)}table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{text-align:left;padding:6px 4px;border-bottom:1px solid var(--ln)}.r{border:1px solid var(--ln);border-radius:8px;padding:8px;margin-top:8px}.t{display:inline-block;color:#fff;border-radius:10px;padding:0 8px;font-size:.8rem;margin-right:6px}label{display:block;font-weight:600;margin-top:8px}textarea,input[type=file]{width:100%}pre{white-space:pre-wrap;font:inherit;font-size:.85rem;background:var(--bg);padding:8px;border-radius:8px;max-height:200px;overflow:auto}.bk{height:8px;border-radius:4px;background:var(--rv)}img.th{max-width:110px;display:block;border-radius:6px;margin-top:4px}</style></head><body>
+<header><h1>EcoWatch Community</h1>
+<div class="bar"><select id="ar"></select><button id="gp">Use my location</button><label style="margin:0;font-weight:400"><input type="checkbox" id="dm" checked> Demo data</label></div></header>
+<div id="er" hidden style="background:#f8d7da;color:#58151c;padding:8px 16px"></div>
+<main><div>
+<section class="c"><p class="m" id="st">Loading...</p><div id="aqi">--</div><b id="cat"></b><div class="st"><div id="pin"></div></div><p id="adv" class="m"></p>
+<div class="g"><div><b id="p1">--</b>PM2.5</div><div><b id="p2">--</b>PM10</div><div><b id="p3">--</b>NO2</div><div><b id="w1">--</b>Temp C</div><div><b id="w2">--</b>Humidity %</div><div><b id="w3">--</b>Wind km/h</div></div></section>
+<section class="c"><h2>Air quality, last 72 hours</h2><div id="ch"></div></section>
+<section class="c"><h2>Area concern score</h2><b id="sc" style="font-size:2.2rem">--</b> <b id="sl"></b><p class="m">Half AQI, half complaints within 8 km.</p><div id="bars"></div></section>
+<section class="c"><h2>Noise meter</h2><p class="m">Uses the microphone. Approximate reading. India's Noise Rules (2000): 55 dB by day, 45 dB by night in residential areas.</p>
+<b id="nd" style="font-size:1.5rem">--</b><p id="nx" class="m"></p><p id="nm" class="m"></p><button id="nb">Start measuring</button> <button class="o" id="ns" disabled>Save as noise report</button></section>
+<section class="c"><h2>Compare areas</h2><table><thead><tr><th>Area<th>AQI<th>Complaints<th>Score</thead><tbody id="cmp"></tbody></table></section>
+</div><div>
+<section class="c"><h2>Map and resident reports</h2><div id="map" class="m">Loading map...</div>
+<form id="f"><label>Problem<select id="ty"><option>Waste<option>Water<option>Noise<option>Smoke<option>Other</select></label>
+<label>Describe it<textarea id="de" required maxlength="300" placeholder="Example: garbage not collected for 4 days"></textarea></label>
+<label>Photo (optional)<input type="file" id="ph" accept="image/*" capture="environment"></label><img id="pv" class="th" alt="" hidden>
+<p class="m" id="sm"></p><div class="bar" style="margin-top:8px"><button type="button" class="o" id="gs">Use my current location as the spot</button><button type="submit">Submit report</button><button type="button" class="o" id="cl">Remove my reports</button></div></form></section>
+<section class="c"><h2>Recent reports</h2><div id="ls"></div></section>
+<section class="c"><h2>Send to the right officer</h2><label>Complaints of one type needed <input id="lim" type="number" value="5" min="1" style="width:80px"></label><div id="es"></div></section>
+</div></main>
+<p class="m" style="text-align:center;padding:0 10px 14px">Data: Open-Meteo, OpenStreetMap. Sample reports are demo data. IDEA Lab-I. Build 2026-12-17-h (single file)</p>
 <script>
-(function(){
-  var expected=["i18n_en", "i18n_hi", "i18n_mr", "app1", "app2", "app3"];
-  function show(t,bad){ var b=document.getElementById("bootMsg"); if(b){ b.style.display="block"; b.style.background=bad?"#f8d7da":"#fff3cd"; b.style.color=bad?"#58151c":"#5c4400"; b.textContent=t; } }
-  window.addEventListener("error",function(e){ show("Script error: "+(e.message||"unknown")+" (line "+(e.lineno||"?")+")",true); });
-  setTimeout(function(){
-    var b=document.getElementById("bootMsg");
-    if(!b || b.style.display==="none") return;
-    var got=window.__parts||[], miss=expected.filter(function(x){return got.indexOf(x)<0;});
-    if(miss.length) show("These files did not load: "+miss.map(function(x){return x+".js";}).join(", ")+". Upload ALL files (index.html, style.css and every .js file) to the same folder and reload.",true);
-    else show("The files loaded but the app did not finish starting. Please send a screenshot of this message.",true);
-  },3500);
-})();
-</script>
-<div id="errNote" style="display:none;background:#f8d7da;color:#58151c;padding:8px 20px;font-size:.9rem"></div>
-<div id="frameNote" data-i18n="frameNote"></div>
-<main class="wrap">
-  <div class="grid">
-    <div>
-      <section class="card" id="liveCard" aria-live="polite">
-        <p class="status" id="status"></p>
-        <div class="reading">
-          <div class="aqi" id="aqi">--</div>
-          <div><div class="cat" id="cat">&nbsp;</div><div class="hint" data-i18n="aqiNote"></div></div>
-        </div>
-        <div class="strip" aria-hidden="true"><div class="pin" id="pin" style="left:0"></div></div>
-        <div class="scale" aria-hidden="true"><span>0</span><span>50</span><span>100</span><span>150</span><span>200</span><span>300</span><span>500</span></div>
-        <p class="advice" id="advice"></p>
-        <div class="stats">
-          <div class="stat"><b id="pm25">--</b><span data-i18n="s_pm25"></span></div>
-          <div class="stat"><b id="pm10">--</b><span data-i18n="s_pm10"></span></div>
-          <div class="stat"><b id="no2">--</b><span data-i18n="s_no2"></span></div>
-          <div class="stat"><b id="temp">--</b><span data-i18n="s_temp"></span></div>
-          <div class="stat"><b id="hum">--</b><span data-i18n="s_hum"></span></div>
-          <div class="stat"><b id="wind">--</b><span data-i18n="s_wind"></span></div>
-        </div>
-      </section>
-
-      <section class="card">
-        <h2 data-i18n="chartTitle"></h2>
-        <div class="chartbox"><canvas id="chart" role="img" aria-label="Hourly AQI trend"></canvas></div>
-      </section>
-
-      <section class="card">
-        <h2 data-i18n="concernTitle"></h2>
-        <div class="score">
-          <div class="n" id="score">--</div>
-          <div><div class="cat" id="scoreLabel">&nbsp;</div><p class="hint" data-i18n="concernHint"></p></div>
-        </div>
-        <div class="bars" id="bars"></div>
-      </section>
-
-      <section class="card">
-        <h2 data-i18n="nzTitle"></h2>
-        <p class="hint" data-i18n="nzHint"></p>
-        <div class="nzgrid">
-          <div class="stat"><b id="nzNow">--</b><span data-i18n="nzNow"></span></div>
-          <div class="stat"><b id="nzAvg">--</b><span data-i18n="nzAvg"></span></div>
-          <div class="stat"><b id="nzMax">--</b><span data-i18n="nzMax"></span></div>
-        </div>
-        <div class="gauge" aria-hidden="true"><i id="nzBar"></i></div>
-        <p class="cat" id="nzBand" style="margin-top:8px">&nbsp;</p>
-        <p class="hint" id="nzMsg" aria-live="polite"></p>
-        <div class="row" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
-          <button class="btn" type="button" id="nzToggle"></button>
-          <button class="btn alt" type="button" id="nzSave" data-i18n="nzSave" disabled></button>
-        </div>
-      </section>
-
-      <section class="card">
-        <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
-          <h2 data-i18n="cmpTitle" style="margin:0"></h2>
-          <button class="btn alt" type="button" id="cmpRefresh" data-i18n="cmpRefresh"></button>
-        </div>
-        <p class="hint" data-i18n="cmpHint" style="margin-top:6px"></p>
-        <p class="hint" id="cmpMsg"></p>
-        <div class="tbl">
-          <table>
-            <thead><tr><th data-i18n="cmpArea"></th><th data-i18n="cmpAqi"></th><th data-i18n="cmpComp"></th><th data-i18n="cmpScore"></th></tr></thead>
-            <tbody id="cmpBody"></tbody>
-          </table>
-        </div>
-      </section>
-    </div>
-
-    <div>
-      <section class="card">
-        <h2 data-i18n="mapTitle"></h2>
-        <p class="hint" style="margin-bottom:8px" data-i18n="mapHint"></p>
-        <div class="toolbar">
-          <label><span data-i18n="fType"></span><br><select id="fType"></select></label>
-          <label><span data-i18n="fTime"></span><br><select id="fTime"></select></label>
-          <label class="chk"><input type="checkbox" id="heatOn" checked><span data-i18n="heat"></span></label>
-        </div>
-        <div id="map"></div>
-        <form id="form">
-          <label><span data-i18n="fProblem"></span>
-            <select class="f" id="type"></select>
-          </label>
-          <label><span data-i18n="fDesc"></span>
-            <textarea id="desc" required maxlength="300" data-i18n-ph="fDescPh"></textarea>
-          </label>
-          <label><span data-i18n="fPhoto"></span>
-            <input type="file" id="photo" accept="image/*" capture="environment">
-          </label>
-          <img id="prev" class="thumb" alt="Preview" hidden>
-          <p class="hint" data-i18n="fPhotoHint"></p>
-          <p class="hint" id="spot"></p>
-          <div><button class="btn alt" type="button" id="gps" data-i18n="gps"></button></div>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button class="btn" type="submit" data-i18n="submit"></button>
-            <button class="btn alt" type="button" id="csv" data-i18n="csv"></button>
-            <button class="btn alt" type="button" id="clear" data-i18n="clear"></button>
-          </div>
-        </form>
-      </section>
-
-      <section class="card">
-        <h2 data-i18n="recent"></h2>
-        <div class="list" id="list"></div>
-      </section>
-
-      <section class="card esc" id="esc">
-        <h2 data-i18n="escTitle"></h2>
-        <p class="hint" data-i18n="escHint"></p>
-        <label><span data-i18n="thr"></span>
-          <input type="number" id="thr" min="1" max="100" value="5">
-        </label>
-        <div id="escList"></div>
-        <details>
-          <summary data-i18n="setupTitle"></summary>
-          <p class="hint" data-i18n="setupHint"></p>
-          <label>EmailJS service ID<input id="cfgSvc" autocomplete="off"></label>
-          <label>EmailJS template ID<input id="cfgTpl" autocomplete="off"></label>
-          <label>EmailJS public key<input id="cfgKey" autocomplete="off"></label>
-          <label>ImgBB API key<input id="cfgImg" autocomplete="off"></label>
-        </details>
-      </section>
-    </div>
-  </div>
-</main>
-
-<footer data-i18n="footer"></footer>
-
-<div style="text-align:center;font-size:.75rem;color:#888;padding:0 0 14px">Build 2026-12-17-d (split files)</div>
-<script src="i18n_en.js"></script>
-<script src="i18n_hi.js"></script>
-<script src="i18n_mr.js"></script>
-<script src="app1.js"></script>
-<script src="app2.js"></script>
-<script src="app3.js"></script>
-</body>
-</html>
+onerror=(m,s,l)=>{const e=document.getElementById("er");e.hidden=false;e.textContent="Page error: "+m+" (line "+l+")"};
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>"&#"+c.charCodeAt(0)+";");
+const A=[["Bhayandar",19.301,72.8514,112,"Mira-Bhayandar Municipal Corporation"],["Mira Road",19.2813,72.8688,126,"Mira-Bhayandar Municipal Corporation"],["Vasai",19.3919,72.8397,84,"Vasai-Virar City Municipal Corporation"],["Thane",19.2183,72.9781,148,"Thane Municipal Corporation"],["Andheri",19.1136,72.8697,133,"Brihanmumbai Municipal Corporation"],["Navi Mumbai",19.033,73.0297,97,"Navi Mumbai Municipal Corporation"]];
+const T={Waste:"#8A6A3B",Water:"#2F6F8F",Noise:"#8E3B8F",Smoke:"#D14B3F",Other:"#5B6B61"};
+const DP={Waste:"Solid Waste Management / Health Department",Water:"Water Supply and Drainage Department",Noise:"Regional Officer, Maharashtra Pollution Control Board",Smoke:"Regional Officer, Maharashtra Pollution Control Board",Other:"Municipal Commissioner's Office"};
+const BD=[[50,"Good","#3E9B5A","Air is clean. Outdoor activity is fine."],[100,"Moderate","#D9B22B","Acceptable for most people."],[150,"Unhealthy for sensitive groups","#E08A2B","Children, older adults and people with asthma should limit outdoor activity."],[200,"Unhealthy","#D14B3F","Everyone should limit heavy outdoor activity."],[300,"Very unhealthy","#8E3B8F","Avoid outdoor exercise. Keep windows closed."],[1e3,"Hazardous","#7A1F2B","Stay indoors. Seek medical help if breathing is hard."]];
+let ar=A[0],demo=true,aqi=0,sp=null,mp=null,lg=null,sk=null,ph=null,cm=null,nz=null,nr=null,own=[];
+try{own=JSON.parse(localStorage.getItem("ew")||"[]")}catch(e){}
+const sv=()=>{try{localStorage.setItem("ew",JSON.stringify(own))}catch(e){return 0}return 1};
+const dist=(a,b,c,d)=>{const r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,h=Math.sin(x/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)**2;return 12742*Math.asin(Math.sqrt(h))};
+const DR=[[0,"Waste","overflowing bins near the station road"],[0,"Waste","garbage not collected for four days near the market"],[0,"Waste","waste burning behind the school ground"],[0,"Waste","garbage dumped on the footpath"],[0,"Waste","drain blocked with plastic waste"],[0,"Smoke","dust from a construction site, no water spraying"],[0,"Water","dirty water in the nala after rain"],[0,"Noise","loud music from a hall late at night"],[1,"Waste","garbage heap near the lake road"],[2,"Waste","garbage dumped near the creek"],[3,"Smoke","black smoke from a factory chimney"],[3,"Smoke","dust from a stone crusher"],[3,"Water","coloured water released into the nala"],[4,"Noise","continuous traffic noise at night"]]
+const demoR=()=>{const n=Date.now();return DR.map((r,i)=>({y:r[1],d:"Sample: "+r[2],a:A[r[0]][1]+((i*37)%11-5)/1000,o:A[r[0]][2]+((i*53)%11-5)/1000,t:n-(i+1)*5e6}))};
+const all=()=>(demo?demoR():[]).concat(own),near=a=>all().filter(r=>dist(a[1],a[2],r.a,r.o)<=8);
+const sc=(q,n)=>{const s=Math.round(Math.min(q,300)/6+Math.min(n*10,50));return[s,s<30?"Low":s<60?"Moderate":"High",s<30?"#3E9B5A":s<60?"#E08A2B":"#D14B3F"]};
+function show(q,p,w){aqi=q;const b=BD.find(x=>q<=x[0])||BD[5];$("aqi").textContent=q;$("aqi").style.color=b[2];$("cat").textContent=b[1];$("adv").textContent=b[3];$("pin").style.left=Math.min(q,500)/5+"%";["p1","p2","p3"].forEach((k,i)=>$(k).textContent=p[i]);["w1","w2","w3"].forEach((k,i)=>$(k).textContent=w[i])}
+function chart(v){const w=600,h=130,m=Math.max(...v,50)+10;$("ch").innerHTML=`<svg viewBox="0 0 ${w} ${h+16}" width="100%"><polyline fill="none" stroke="#2F6F8F" stroke-width="2" points="${v.map((y,i)=>(i*w/(v.length-1)).toFixed(1)+","+(h-y/m*h).toFixed(1)).join(" ")}"/><text x="2" y="${h+13}" font-size="11" fill="#888">72 hours ago</text><text x="${w-2}" y="${h+13}" font-size="11" text-anchor="end" fill="#888">now</text></svg>`}
+function load(){const S=$("st");
+if(demo){const b=ar[3],v=[];show(b,[(b*.34).toFixed(1),(b*.58).toFixed(1),(b*.19+6).toFixed(1)],[29.5,64,11.2]);for(let i=0;i<72;i++)v.push(Math.max(20,Math.round(b+28*Math.sin(i/24*6.283-1.4)+(i*7%11)-5)));v[71]=b;chart(v);cm=null;S.textContent="Demo data for "+ar[0]+" (sample values, not real measurements)";refresh();return}
+S.textContent="Loading live data...";const q=`latitude=${ar[1]}&longitude=${ar[2]}`,U="https://air-quality-api.open-meteo.com/v1/air-quality?";
+Promise.all([fetch(U+q+"&current=us_aqi,pm10,pm2_5,nitrogen_dioxide&hourly=us_aqi&past_days=2&forecast_days=1").then(r=>r.json()),fetch("https://api.open-meteo.com/v1/forecast?"+q+"&current=temperature_2m,relative_humidity_2m,wind_speed_10m").then(r=>r.json())]).then(([a,w])=>{const c=a.current,x=w.current;show(Math.round(c.us_aqi),[c.pm2_5,c.pm10,c.nitrogen_dioxide],[x.temperature_2m,x.relative_humidity_2m,x.wind_speed_10m]);chart(a.hourly.us_aqi.filter(z=>z!=null).slice(0,72));S.textContent="Live data for "+ar[0]+", updated "+new Date(c.time).toLocaleString();refresh();
+fetch(U+`latitude=${A.map(z=>z[1])}&longitude=${A.map(z=>z[2])}&current=us_aqi`).then(r=>r.json()).then(j=>{cm={};j.forEach((z,i)=>cm[A[i][0]]=Math.round(z.current.us_aqi));refresh()}).catch(()=>{})}).catch(e=>{S.textContent="Could not load live data. Tick Demo data to see sample values.";refresh()})}
+function refresh(){const n=near(ar),s=sc(aqi,n.length),cn={};$("sc").textContent=s[0];$("sc").style.color=s[2];$("sl").textContent=s[1]+" concern";n.forEach(r=>cn[r.y]=(cn[r.y]||0)+1);const mx=Math.max(1,...Object.values(cn));
+$("bars").innerHTML=Object.keys(T).map(k=>`<div style="display:grid;grid-template-columns:60px 1fr 24px;gap:6px;align-items:center;font-size:.9rem"><span>${k}</span><div><div class="bk" style="width:${(cn[k]||0)/mx*100}%;background:${T[k]}"></div></div><span>${cn[k]||0}</span></div>`).join("");
+$("cmp").innerHTML=A.map(a=>{const q=cm?cm[a[0]]:a[3],c=near(a).length;return[a[0],q,c,sc(q,c)]}).sort((p,q)=>q[3][0]-p[3][0]).map(r=>`<tr><td>${r[0]}<td>${r[1]}<td>${r[2]}<td style="color:${r[3][2]}">${r[3][0]} (${r[3][1]})`).join("");
+const L=all();$("ls").innerHTML=[...L].sort((a,b)=>b.t-a.t).slice(0,15).map(r=>`<div class="r"><span class="t" style="background:${T[r.y]}">${r.y}</span><small>${new Date(r.t).toLocaleString()}</small><div>${esc(r.d)}</div>${r.p?`<img class="th" src="${r.p}">`:""}</div>`).join("")||"No reports yet.";
+if(mp&&lg){lg.clearLayers();L.forEach(r=>window.L.circleMarker([r.a,r.o],{radius:7,color:"#fff",weight:2,fillColor:T[r.y],fillOpacity:.95}).addTo(lg).bindPopup("<b>"+r.y+"</b><br>"+esc(r.d)))}
+esc2(n)}
+const lim=()=>Math.max(1,+$("lim").value||5);
+const letter=(k,l)=>`To,\nThe Officer In Charge, ${DP[k]}\n${ar[4]||"the local Municipal Corporation"}\n\nSubject: ${l.length} resident complaints about ${k.toLowerCase()} in ${ar[0]}\n\nRespected Sir/Madam,\n\nResidents of ${ar[0]} have reported ${l.length} complaints about ${k.toLowerCase()} through the EcoWatch Community dashboard. Air quality today (US AQI): ${aqi}.${l.some(r=>r.p)?" Photos are attached.":""}\n\nComplaints and locations:\n`+l.slice(0,10).map((r,i)=>`${i+1}. ${r.d} (${new Date(r.t).toLocaleDateString()})\n   https://www.openstreetmap.org/?mlat=${r.a.toFixed(5)}&mlon=${r.o.toFixed(5)}`).join("\n")+`\n\nPlease inspect these locations and take corrective action.\n\nThank you.\nEcoWatch Community, ${ar[0]}`;
+function esc2(n){const g={},L=lim();n.forEach(r=>(g[r.y]=g[r.y]||[]).push(r));
+$("es").innerHTML=Object.keys(g).map(k=>{const l=g[k],ok=l.length>=L;return`<div class="r" style="${ok?"border-color:#D14B3F":""}"><b>${k}: ${l.length} of ${L} complaints</b><div class="bk" style="width:${Math.min(100,l.length/L*100)}%;background:${ok?"#D14B3F":"#2F6F8F"}"></div><p class="m">Goes to: ${DP[k]}</p>${ok?`<p style="color:#3E9B5A;font-weight:600;margin:4px 0">Limit reached. The letter is ready.</p><div class="bar"><input id="em_${k}" type="email" placeholder="Officer email" style="flex:1;min-width:140px"><button onclick="snd('${k}',0)">Open email</button><button class="o" onclick="snd('${k}',1)">Copy</button><button class="o" onclick="snd('${k}',2)">Download</button></div><pre>${esc(letter(k,l))}</pre>`:""}</div>`}).join("")||'<p class="m">No complaints near this area yet.</p>'}
+function snd(k,m){const l=near(ar).filter(r=>r.y==k),t=letter(k,l);
+if(m==0)location.href="mailto:"+encodeURIComponent($("em_"+k).value)+"?subject="+encodeURIComponent(l.length+" resident complaints about "+k.toLowerCase()+" in "+ar[0])+"&body="+encodeURIComponent(t.slice(0,1500));
+else if(m==1)navigator.clipboard.writeText(t).then(()=>alert("Letter copied"),()=>alert("Could not copy. Select the text and copy it."));
+else{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["<!DOCTYPE html><meta charset=utf-8><pre style='white-space:pre-wrap;font:inherit'>"+esc(t)+"</pre>"+l.filter(r=>r.p).map(r=>"<p><img style='max-width:420px' src='"+r.p+"'></p>").join("")],{type:"text/html"}));a.download="complaints_"+k+".html";a.click()}}
+function setSpot(la,lo){sp={la,lo};if(!mp)return;if(sk)mp.removeLayer(sk);sk=window.L.circleMarker([la,lo],{radius:9,color:"#12372A",fillColor:"#fff",fillOpacity:1,weight:3}).addTo(mp);$("sm").textContent="Spot: "+la.toFixed(5)+", "+lo.toFixed(5)}
+const acc=p=>$("sm").textContent="Spot: "+p.coords.latitude.toFixed(5)+", "+p.coords.longitude.toFixed(5)+". Accuracy about "+Math.round(p.coords.accuracy)+" m";
+function geo(done){const M=$("sm");if(!navigator.geolocation){M.textContent="Location is not available in this browser.";return}M.textContent="Finding your exact location...";let best=null,fin=0,id=0,tm=0;
+const end=e=>{if(fin)return;fin=1;clearTimeout(tm);navigator.geolocation.clearWatch(id);if(!best){M.textContent=e&&e.code==1?"Location is blocked. Allow it in the browser and open the page from an https link.":"Location is not available.";return}done(best)};
+tm=setTimeout(end,8000);id=navigator.geolocation.watchPosition(p=>{if(!best||p.coords.accuracy<best.coords.accuracy)best=p;if(p.coords.accuracy<=30)end()},end,{enableHighAccuracy:true})}
+$("gs").onclick=()=>geo(p=>{setSpot(p.coords.latitude,p.coords.longitude);acc(p);if(mp)mp.setView([p.coords.latitude,p.coords.longitude],16)});
+$("gp").onclick=()=>geo(p=>{ar=["Your location",p.coords.latitude,p.coords.longitude,110,""];if(![...$("ar").options].some(o=>o.value=="me"))$("ar").add(new Option("Your location","me"));$("ar").value="me";if(mp)mp.setView([ar[1],ar[2]],15);setSpot(ar[1],ar[2]);acc(p);load()});
+$("ar").innerHTML=A.map((a,i)=>`<option value="${i}">${a[0]}</option>`).join("");
+$("ar").onchange=e=>{if(e.target.value=="me")return;ar=A[+e.target.value];sp=null;$("sm").textContent="";if(mp)mp.setView([ar[1],ar[2]],13);load()};
+$("dm").onchange=e=>{demo=e.target.checked;load()};$("lim").oninput=refresh;
+$("ph").onchange=e=>{const f=e.target.files[0];if(!f)return;const i=new Image;i.onload=()=>{const s=Math.min(1,800/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*s;c.height=i.height*s;c.getContext("2d").drawImage(i,0,0,c.width,c.height);ph=c.toDataURL("image/jpeg",.65);$("pv").src=ph;$("pv").hidden=false};i.src=URL.createObjectURL(f)};
+$("f").onsubmit=e=>{e.preventDefault();const s=sp||{la:ar[1],lo:ar[2]},r={y:$("ty").value,d:$("de").value.trim(),a:s.la,o:s.lo,t:Date.now(),p:ph||undefined};own.push(r);if(!sv()){r.p=undefined;sv();alert("Browser storage is full, so the report was saved without its photo.")}ph=null;$("ph").value="";$("pv").hidden=true;$("de").value="";refresh()};
+$("cl").onclick=()=>{if(confirm("Remove all reports you added in this browser?")){own=[];sv();refresh()}};
+function nzUI(){const d=nz?nz.cur:nr&&nr.avg;if(d==null)return;$("nd").textContent=Math.round(d)+" dB, "+(d<50?"Quiet":d<70?"Normal":d<85?"Loud":"Very loud");const z=nz?{a:nz.sum/nz.k,m:nz.mx}:{a:nr.avg,m:nr.mx};$("nx").textContent="Average "+Math.round(z.a)+" dB, highest "+Math.round(z.m)+" dB"+(nz?"":z.a>55?". Above the 55 dB residential daytime limit.":". Within the 55 dB residential daytime limit.")}
+function stopN(){clearInterval(nz.id);nz.s.getTracks().forEach(t=>t.stop());nz.c.close();nr={avg:nz.sum/nz.k,mx:nz.mx};nz=null;$("nb").textContent="Start measuring";$("ns").disabled=false;nzUI()}
+$("nb").onclick=async()=>{if(nz){stopN();return}$("nm").textContent="";try{const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}}),c=new(window.AudioContext||window.webkitAudioContext),a=c.createAnalyser(),b=new Float32Array(2048);a.fftSize=2048;c.createMediaStreamSource(s).connect(a);nz={s,c,sum:0,k:0,mx:0,cur:0,id:setInterval(()=>{a.getFloatTimeDomainData(b);let q=0;for(const v of b)q+=v*v;const d=Math.max(25,Math.min(120,20*Math.log10(Math.sqrt(q/2048)||1e-8)+90));nz.sum+=d;nz.k++;nz.mx=Math.max(nz.mx,d);nz.cur=d;nzUI()},200)};$("nb").textContent="Stop";$("ns").disabled=true}catch(e){$("nm").textContent="Microphone is blocked. Allow it in the browser and use an https link."}};
+$("ns").onclick=()=>{if(!nr)return;const s=sp||{la:ar[1],lo:ar[2]};own.push({y:"Noise",d:"Noise measured with phone microphone: average about "+Math.round(nr.avg)+" dB, highest about "+Math.round(nr.mx)+" dB (approximate).",a:s.la,o:s.lo,t:Date.now()});sv();refresh()};
+const ls=u=>new Promise(r=>{const s=document.createElement("script");s.src=u;s.onload=()=>r(1);s.onerror=()=>r(0);document.head.appendChild(s)});
+load();
+ls("https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js").then(o=>o||ls("https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js")).then(o=>{if(!o||!window.L){$("map").textContent="The map could not load. Check your internet connection.";return}$("map").textContent="";mp=window.L.map("map").setView([ar[1],ar[2]],13);window.L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png",{maxZoom:19,subdomains:"abcd",attribution:"&copy; OpenStreetMap &copy; CARTO"}).addTo(mp);lg=window.L.layerGroup().addTo(mp);mp.on("click",e=>setSpot(e.latlng.lat,e.latlng.lng));refresh()});
+</script></body></html>
